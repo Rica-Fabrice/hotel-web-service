@@ -1,5 +1,5 @@
 """
-Service Restaurant — Router Commandes
+Service Restaurant - Router Commandes
 Prise de commande, transfert de note vers la facture chambre.
 """
 from fastapi import APIRouter, Depends, HTTPException

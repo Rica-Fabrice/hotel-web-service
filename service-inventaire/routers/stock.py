@@ -1,5 +1,5 @@
 """
-Service Inventaire — Router Stock
+Service Inventaire - Router Stock
 Gestion du stock des articles (gel douche, papier hygiénique, pantoufle, brosse à dent).
 """
 from fastapi import APIRouter, Depends, HTTPException
@@ -110,7 +110,7 @@ def check_stock_availability(db: Session = Depends(get_db)):
 
     for article in articles:
         if article.quantite_stock <= article.seuil_alerte:
-            alertes.append(f"⚠️ {article.nom} : {article.quantite_stock} restants (seuil : {article.seuil_alerte})")
+            alertes.append(f"[ALERTE] {article.nom} : {article.quantite_stock} restants (seuil : {article.seuil_alerte})")
         chambres_possibles = min(chambres_possibles, article.quantite_stock)
 
     return {
@@ -133,7 +133,7 @@ def stock_dashboard(db: Session = Depends(get_db)):
     alertes = []
     for a in articles:
         if a.quantite_stock <= a.seuil_alerte:
-            alertes.append(f"⚠️ {a.nom} : seulement {a.quantite_stock} en stock")
+            alertes.append(f"[ALERTE] {a.nom} : seulement {a.quantite_stock} en stock")
 
     mouvements_jour = db.query(MouvementStock).filter(
         MouvementStock.date >= today,

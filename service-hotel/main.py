@@ -1,5 +1,5 @@
 """
-Service Hôtel — Point d'entrée FastAPI
+Service Hôtel - Point d'entrée FastAPI
 Port : 8001
 Gère les chambres, clients, réservations et factures.
 """

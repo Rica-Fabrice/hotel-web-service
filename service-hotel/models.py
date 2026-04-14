@@ -1,5 +1,5 @@
 """
-Service Hôtel — Modèles SQLAlchemy
+Service Hôtel - Modèles SQLAlchemy
 Entités : Chambre, Client, Reservation, Facture
 """
 from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey, Enum, Text

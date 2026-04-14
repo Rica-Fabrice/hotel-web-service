@@ -1,5 +1,5 @@
 """
-Service Hôtel — Router Chambres
+Service Hôtel - Router Chambres
 Gestion des chambres : liste, disponibilité, détails, mise à jour statut
 """
 from fastapi import APIRouter, Depends, HTTPException

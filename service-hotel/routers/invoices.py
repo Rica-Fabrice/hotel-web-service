@@ -1,5 +1,5 @@
 """
-Service Hôtel — Router Factures
+Service Hôtel - Router Factures
 Émission, paiement, ajout montant restaurant, rapport quotidien.
 """
 from fastapi import APIRouter, Depends, HTTPException

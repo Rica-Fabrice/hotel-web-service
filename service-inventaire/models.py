@@ -1,5 +1,5 @@
 """
-Service Inventaire — Modèles SQLAlchemy
+Service Inventaire - Modèles SQLAlchemy
 Entités : Article, Menage, MouvementStock
 """
 from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey, Boolean

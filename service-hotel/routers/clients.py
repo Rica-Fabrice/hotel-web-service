@@ -1,5 +1,5 @@
 """
-Service Hôtel — Router Clients
+Service Hôtel - Router Clients
 Enregistrement et gestion des clients (avec pièce d'identité).
 """
 from fastapi import APIRouter, Depends, HTTPException

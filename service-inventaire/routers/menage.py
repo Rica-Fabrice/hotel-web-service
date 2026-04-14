@@ -1,5 +1,5 @@
 """
-Service Inventaire — Router Ménage
+Service Inventaire - Router Ménage
 Nettoyage des chambres, remplacement des articles, notification à la réception.
 """
 from fastapi import APIRouter, Depends, HTTPException

@@ -1,5 +1,5 @@
 """
-Service Restaurant — Modèles SQLAlchemy
+Service Restaurant - Modèles SQLAlchemy
 Entités : CategorieMenu, MenuItem, Commande, CommandeItem
 """
 from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey, Boolean, Text

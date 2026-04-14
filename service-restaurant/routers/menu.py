@@ -1,5 +1,5 @@
 """
-Service Restaurant — Router Menu
+Service Restaurant - Router Menu
 Gestion des catégories et plats du menu, diffusés sur site web et Facebook.
 """
 from fastapi import APIRouter, Depends, HTTPException

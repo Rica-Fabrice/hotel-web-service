@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
-import { FiPlus, FiMinus } from 'react-icons/fi';
+import { FiPlus } from 'react-icons/fi';
 import { inventaireService } from '../api/services';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '../components/ui/card';
+import { Button } from '../components/ui/button';
 
 export default function Stock() {
   const [articles, setArticles] = useState([]);
@@ -23,63 +25,80 @@ export default function Stock() {
   const handleUpdate = async (id, qty, motif) => {
     try {
       await inventaireService.updateStock(id, { quantite: qty, motif });
-      setAlert({ type: 'success', msg: `✅ Stock mis à jour (${qty > 0 ? '+' : ''}${qty})` });
+      setAlert({ type: 'success', msg: `Stock mis à jour (${qty > 0 ? '+' : ''}${qty})` });
       loadStock();
     } catch (err) {
-      setAlert({ type: 'error', msg: `❌ ${err.response?.data?.detail || 'Erreur'}` });
+      setAlert({ type: 'destructive', msg: `${err.response?.data?.detail || 'Erreur'}` });
     }
     setTimeout(() => setAlert(null), 3000);
   };
 
-  if (loading) return <div className="loading"><div className="spinner"></div></div>;
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-full min-h-[400px]">
+        <div className="w-12 h-12 border-4 border-muted rounded-full border-t-primary animate-spin"></div>
+      </div>
+    );
+  }
 
   return (
-    <div className="fade-in">
-      <div className="page-header">
-        <h2>Stock des articles</h2>
-        <p>Les 4 articles obligatoires par chambre : gel douche, papier hygiénique, pantoufle, brosse à dent</p>
+    <div className="flex flex-col gap-6 w-full fade-in-0 animate-in duration-300">
+      <div>
+        <h2 className="text-3xl font-bold tracking-tight">Stock des articles</h2>
+        <p className="text-muted-foreground mt-2">Les 4 articles obligatoires par chambre : gel douche, papier hygiénique, pantoufle, brosse à dent</p>
       </div>
 
-      {alert && <div className={`alert alert-${alert.type}`}>{alert.msg}</div>}
+      {alert && (
+        <div className={`rounded-md border p-4 ${alert.type === 'success' ? 'border-green-500/50 bg-green-500/10 text-green-600' : 'border-destructive/50 bg-destructive/10 text-destructive'}`}>
+          {alert.msg}
+        </div>
+      )}
 
-      <div className="stats-grid">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         {articles.map(article => (
-          <div key={article.id} className="card" style={{ padding: '24px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
-              <div>
-                <h3 style={{ fontSize: '1rem', fontWeight: 600 }}>{article.nom}</h3>
-                <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '2px' }}>{article.description}</p>
-              </div>
-              <div style={{ textAlign: 'right' }}>
-                <div style={{ fontSize: '2rem', fontWeight: 800, color: article.quantite_stock <= article.seuil_alerte ? 'var(--accent)' : 'var(--success)' }}>
-                  {article.quantite_stock}
+          <Card key={article.id} className="flex flex-col h-full relative overflow-hidden">
+            <div className={`absolute top-0 left-0 w-full h-1 ${article.quantite_stock <= article.seuil_alerte ? 'bg-destructive' : 'bg-green-500'}`} />
+            <CardHeader className="pb-2">
+              <div className="flex justify-between items-start">
+                <div>
+                  <CardTitle className="text-lg">{article.nom}</CardTitle>
+                  <p className="text-xs text-muted-foreground mt-1 max-w-[150px]">{article.description}</p>
                 </div>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>en stock</div>
+                <div className="text-right">
+                  <div className={`text-3xl font-extrabold ${article.quantite_stock <= article.seuil_alerte ? 'text-destructive' : 'text-green-500'}`}>
+                    {article.quantite_stock}
+                  </div>
+                  <div className="text-xs text-muted-foreground">en stock</div>
+                </div>
               </div>
-            </div>
-
-            <div className="stock-bar-container" style={{ marginBottom: '16px' }}>
-              <div
-                className={`stock-bar ${article.quantite_stock > 30 ? 'high' : article.quantite_stock > 10 ? 'medium' : 'low'}`}
-                style={{ width: `${Math.min((article.quantite_stock / 50) * 100, 100)}%` }}
-              ></div>
-            </div>
-
-            {article.quantite_stock <= article.seuil_alerte && (
-              <div className="alert alert-warning" style={{ marginBottom: '12px', padding: '8px 12px' }}>
-                ⚠️ Stock bas ! Seuil d'alerte : {article.seuil_alerte}
+            </CardHeader>
+            <CardContent className="flex-1 pb-2">
+              <div className="w-full h-2 bg-secondary rounded-full overflow-hidden mt-4 mb-2">
+                <div
+                  className={`h-full rounded-full transition-all duration-300 ${
+                    article.quantite_stock > 30 ? 'bg-green-500' : article.quantite_stock > 10 ? 'bg-amber-500' : 'bg-destructive'
+                  }`}
+                  style={{ width: `${Math.min((article.quantite_stock / 50) * 100, 100)}%` }}
+                />
               </div>
-            )}
 
-            <div style={{ display: 'flex', gap: '8px' }}>
-              <button className="btn btn-success btn-sm" style={{ flex: 1 }} onClick={() => handleUpdate(article.id, 10, 'Réapprovisionnement')}>
-                <FiPlus /> +10
-              </button>
-              <button className="btn btn-secondary btn-sm" style={{ flex: 1 }} onClick={() => handleUpdate(article.id, 25, 'Commande fournisseur')}>
-                <FiPlus /> +25
-              </button>
-            </div>
-          </div>
+              {article.quantite_stock <= article.seuil_alerte && (
+                <div className="mt-4 rounded border border-destructive/50 bg-destructive/10 px-3 py-2 text-xs text-destructive flex items-center">
+                  <span className="font-semibold mr-1">Alerte:</span> Stock bas ! Seuil: {article.seuil_alerte}
+                </div>
+              )}
+            </CardContent>
+            <CardFooter className="pt-2">
+              <div className="flex gap-2 w-full">
+                <Button size="sm" className="flex-1 bg-green-600 hover:bg-green-700" onClick={() => handleUpdate(article.id, 10, 'Réapprovisionnement')}>
+                  <FiPlus className="mr-1 h-3 w-3" /> 10
+                </Button>
+                <Button variant="secondary" size="sm" className="flex-1" onClick={() => handleUpdate(article.id, 25, 'Commande fournisseur')}>
+                  <FiPlus className="mr-1 h-3 w-3" /> 25
+                </Button>
+              </div>
+            </CardFooter>
+          </Card>
         ))}
       </div>
     </div>

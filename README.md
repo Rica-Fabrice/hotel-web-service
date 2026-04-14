@@ -1,8 +1,8 @@
-# 🏨 Système SOA Hôtel & Restaurant
+# Système SOA Hôtel & Restaurant
 
 Projet basé sur l'architecture **SOA (Service Oriented Architecture)** avec 3 microservices FastAPI correspondant au diagramme BPMN du workflow hôtelier.
 
-## 📐 Architecture
+## Architecture
 
 ```
 ┌─────────────────┐     ┌─────────────────────┐     ┌─────────────────────┐
@@ -19,12 +19,12 @@ Projet basé sur l'architecture **SOA (Service Oriented Architecture)** avec 3 m
         └─────────────── Transfert facture restaurant ◀───────┘
 ```
 
-## 🛠️ Prérequis
+## Prérequis
 
 - **Python 3.10+** : [python.org](https://python.org)
 - **Node.js 18+** : [nodejs.org](https://nodejs.org) (pour le frontend)
 
-## 🚀 Démarrage rapide
+## Démarrage rapide
 
 ### Option 1 : Script automatique (Windows)
 
@@ -36,36 +36,36 @@ cd d:\Rica\web-service
 ### Option 2 : Lancement manuel
 
 ```bash
-# Terminal 1 — Service Hôtel
+# Terminal 1 - Service Hôtel
 cd service-hotel
 pip install -r requirements.txt
 python -m uvicorn main:app --port 8001 --reload
 
-# Terminal 2 — Service Inventaire
+# Terminal 2 - Service Inventaire
 cd service-inventaire
 pip install -r requirements.txt
 python -m uvicorn main:app --port 8002 --reload
 
-# Terminal 3 — Service Restaurant
+# Terminal 3 - Service Restaurant
 cd service-restaurant
 pip install -r requirements.txt
 python -m uvicorn main:app --port 8003 --reload
 
-# Terminal 4 — Frontend (optionnel)
+# Terminal 4 - Frontend (optionnel)
 cd frontend
 npm install
 npm run dev
 ```
 
-## 📋 Documentation API (Swagger)
+## Documentation API (Swagger)
 
 | Service | URL | Port |
 |---|---|---|
-| 🏨 Hôtel | [http://localhost:8001/docs](http://localhost:8001/docs) | 8001 |
-| 📦 Inventaire | [http://localhost:8002/docs](http://localhost:8002/docs) | 8002 |
-| 🍽️ Restaurant | [http://localhost:8003/docs](http://localhost:8003/docs) | 8003 |
+| Hôtel | [http://localhost:8001/docs](http://localhost:8001/docs) | 8001 |
+| Inventaire | [http://localhost:8002/docs](http://localhost:8002/docs) | 8002 |
+| Restaurant | [http://localhost:8003/docs](http://localhost:8003/docs) | 8003 |
 
-## 📊 Correspondance BPMN
+## Correspondance BPMN
 
 | Pool BPMN | Service | Fonctionnalités |
 |---|---|---|
@@ -74,14 +74,14 @@ npm run dev
 | **Restaurant** | service-restaurant | Prendre commande, transmettre note, paiement direct |
 | **Comptabilité** | service-inventaire + service-hotel | Clôturer journée, vérifier stocks, tableau de bord |
 
-## 🔄 Flux inter-services (SOA)
+## Flux inter-services (SOA)
 
 1. **Réservation** : Client → Service Hôtel → Service Inventaire (consommation stock)
 2. **Check-out** : Service Hôtel → Service Inventaire (déclenche nettoyage)
 3. **Ménage terminé** : Service Inventaire → Service Hôtel (chambre propre)
 4. **Commande restaurant** : Service Restaurant → Service Hôtel (ajout facture)
 
-## 📦 Données de test (Seed)
+## Données de test (Seed)
 
 ### Chambres
 - **Standard** (×5) : 80€/nuit (n°101-105)
@@ -97,7 +97,7 @@ npm run dev
 ### Menu restaurant
 4 catégories, 13 plats (Entrées, Plats, Desserts, Boissons)
 
-## 🧪 Test du workflow complet
+## Test du workflow complet
 
 ```bash
 # 1. Voir les chambres disponibles
@@ -139,7 +139,7 @@ curl http://localhost:8002/stock
 curl http://localhost:8001/dashboard
 ```
 
-## 📁 Structure du projet
+## Structure du projet
 
 ```
 web-service/
@@ -182,11 +182,11 @@ web-service/
 └── README.md
 ```
 
-## 👨‍💻 Technologie
+## Technologie
 
-- **FastAPI** — Framework Python pour API REST haute performance
-- **SQLAlchemy** — ORM pour la connexion base de données
-- **SQLite** — Base de données embarquée (zéro configuration)
-- **Pydantic** — Validation des données entrée/sortie
-- **httpx** — Communication HTTP asynchrone entre services
-- **React + Vite** — Frontend SPA moderne
+- **FastAPI** - Framework Python pour API REST haute performance
+- **SQLAlchemy** - ORM pour la connexion base de données
+- **SQLite** - Base de données embarquée (zéro configuration)
+- **Pydantic** - Validation des données entrée/sortie
+- **httpx** - Communication HTTP asynchrone entre services
+- **React + Vite** - Frontend SPA moderne

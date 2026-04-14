@@ -1,5 +1,5 @@
 """
-Service Hôtel — Router Réservations
+Service Hôtel - Router Réservations
 Workflow complet : création, check-in, check-out.
 Communication inter-services avec le Service Inventaire.
 """

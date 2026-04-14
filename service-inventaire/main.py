@@ -1,5 +1,5 @@
 """
-Service Inventaire — Point d'entrée FastAPI
+Service Inventaire - Point d'entrée FastAPI
 Port : 8002
 Gère le stock des articles et les opérations de ménage.
 """

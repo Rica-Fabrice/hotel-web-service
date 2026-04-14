@@ -1,5 +1,5 @@
 """
-Service Inventaire — Configuration Base de Données (SQLite + SQLAlchemy)
+Service Inventaire - Configuration Base de Données (SQLite + SQLAlchemy)
 """
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base

@@ -1,5 +1,5 @@
 """
-Service Inventaire — Schémas Pydantic
+Service Inventaire - Schémas Pydantic
 """
 from pydantic import BaseModel
 from typing import Optional, List

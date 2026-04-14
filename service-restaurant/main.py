@@ -1,5 +1,5 @@
 """
-Service Restaurant — Point d'entrée FastAPI
+Service Restaurant - Point d'entrée FastAPI
 Port : 8003
 Gère les menus à la carte et les commandes du restaurant.
 """

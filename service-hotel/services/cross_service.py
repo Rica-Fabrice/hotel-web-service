@@ -1,5 +1,5 @@
 """
-Service Hôtel — Communication Inter-Services (SOA)
+Service Hôtel - Communication Inter-Services (SOA)
 Appels HTTP vers les autres microservices.
 """
 import httpx

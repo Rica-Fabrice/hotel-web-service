@@ -1,5 +1,5 @@
 """
-Service Hôtel — Schémas Pydantic (validation entrée/sortie)
+Service Hôtel - Schémas Pydantic (validation entrée/sortie)
 """
 from pydantic import BaseModel, EmailStr
 from typing import Optional
